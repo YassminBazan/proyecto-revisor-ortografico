@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
+gateway/certs/
+*.pem
+*.key
+*.crt
+resultados/carga*.csv
+resultados/carga*.html
+.DS_Store
+Thumbs.db
