@@ -2,7 +2,13 @@ services:
   modelo:
     build: { context: ., dockerfile: Dockerfile.modelo }
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8080/ping')"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request as u; u.urlopen('http://localhost:8080/ping')",
+        ]
       interval: 10s
       retries: 5
     deploy:
@@ -19,7 +25,13 @@ services:
       API_KEY: ${API_KEY:?Defina API_KEY en el archivo .env}
       LIMITE_POR_MINUTO: ${LIMITE_POR_MINUTO:-60}
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/salud')"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request as u; u.urlopen('http://localhost:8000/salud')",
+        ]
       interval: 10s
       retries: 5
     depends_on:

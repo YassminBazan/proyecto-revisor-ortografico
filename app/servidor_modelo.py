@@ -17,6 +17,7 @@ import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 from PIL import Image, UnidentifiedImageError
 
@@ -51,7 +52,6 @@ def ping():
     except Exception as e:  # noqa: BLE001
         return JSONResponse({"estado": "error", "detalle": str(e)}, status_code=503)
 
-
 @app.post("/invocations")
 async def invocar(request: Request):
     cuerpo = await request.body()
@@ -64,6 +64,7 @@ async def invocar(request: Request):
             return JSONResponse({"error": f"Content-Type no soportado: {tipo}"}, status_code=415)
         imagen = Image.open(io.BytesIO(cuerpo))
         imagen.load()
-    except (KeyError, ValueError, binascii.Error, UnidentifiedImageError, OSError):
+    except (KeyError, TypeError, ValueError, binascii.Error, UnidentifiedImageError, OSError):
         return JSONResponse({"error": "No se pudo leer la imagen (PNG o JPEG valida)."}, status_code=400)
-    return JSONResponse(revisor().revisar(imagen))
+    resultado = await run_in_threadpool(revisor().revisar, imagen)
+    return JSONResponse(resultado)
