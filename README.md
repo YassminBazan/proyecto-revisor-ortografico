@@ -28,7 +28,7 @@ Cliente externo ──HTTPS (:8443)──► Gateway (nginx TLS) ──► API R
    * **Documentación Swagger:** `https://localhost:8443/docs`
    * **Verificar contrato:**
      ```powershell
-     python verificar_contrato.py --url https://localhost:8443 --clave TU_CLAVE --limite 20
+     python verificar_contrato.py --url https://localhost:8443 --clave TU_CLAVE --limite 60
      ```
 
 ## Pruebas y carga

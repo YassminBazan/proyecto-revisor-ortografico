@@ -20,6 +20,7 @@ from collections import defaultdict, deque
 from datetime import datetime, timezone
 
 from fastapi import Depends, FastAPI, File, HTTPException, Request, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from PIL import Image, UnidentifiedImageError
 
 MAX_BYTES = 5 * 1024 * 1024  # 5 MB
@@ -134,11 +135,11 @@ def crear_app(backend, api_key: str, limite_por_minuto: int = 60) -> FastAPI:
 
         t0 = time.perf_counter()
         try:
-            res = backend.predecir(contenido, tipo)
+            res = await run_in_threadpool(backend.predecir, contenido, tipo)
         except Exception as e:  # noqa: BLE001
             est["e5"] += 1
             raise HTTPException(status_code=502, detail=f"El modelo no respondio: {type(e).__name__}")
-
+        
         ms = (time.perf_counter() - t0) * 1000.0
         est["lat"].append(ms)
         est["ok"] += 1
